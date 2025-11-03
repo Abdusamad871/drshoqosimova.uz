@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ro'yxatdan o'tish - Shifoxona</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Sign In API -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <!-- Facebook Sign In API -->
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script>
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('assets/images/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .social-login {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .social-login-divider {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+        .social-login-divider::before,
+        .social-login-divider::after {
+            content: "";
+            flex: 1;
+            border-bottom: 1px solid #ddd;
+        }
+        .social-login-divider span {
+            padding: 0 10px;
+            color: #666;
+            font-size: 14px;
+        }
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .social-btn:hover {
+            background: #f5f5f5;
+            border-color: #aaa;
+        }
+        .social-btn img {
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+        }
+        .social-btn.google {
+            color: #757575;
+        }
+        .social-btn.facebook {
+            background: #1877f2;
+            color: white;
+            border: none;
+        }
+        .social-btn.facebook:hover {
+            background: #166fe5;
+        }
+        .auth-form {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        .auth-form h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .auth-form button {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .auth-form button:hover {
+            background: #0056b3;
+        }
+        .auth-links {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .auth-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .auth-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-form">
+            <h2>Ro'yxatdan o'tish</h2>
+            <div class="social-login">
+                <button class="social-btn google" onclick="signInWithGoogle()">
+                    <img src="https://www.google.com/favicon.ico" alt="Google">
+                    Google orqali ro'yxatdan o'tish
+                </button>
+                <button class="social-btn facebook" onclick="signInWithFacebook()">
+                    <img src="https://static.xx.fbcdn.net/rsrc.php/yD/r/d4ZIVX-5C-b.ico" alt="Facebook">
+                    Facebook orqali ro'yxatdan o'tish
+                </button>
+            </div>
+            <div class="social-login-divider">
+                <span>yoki</span>
+            </div>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="fullname">To'liq ism-familiya</label>
+                    <input type="text" id="fullname" name="fullname" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Parol</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Parolni tasdiqlang</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+                <button type="submit">Ro'yxatdan o'tish</button>
+                <div class="auth-links">
+                    <p>Akkauntingiz bormi? <a href="login.html">Kirish</a></p>
+                </div>
+            </form>
+
+            <script>
+                // Google Client ID va Facebook App ID
+                const googleClientId = 'YOUR_GOOGLE_CLIENT_ID';
+                const fbAppId = 'YOUR_FACEBOOK_APP_ID';
+
+                // Google Sign In
+                function initializeGoogleSignIn() {
+                    google.accounts.id.initialize({
+                        client_id: googleClientId,
+                        callback: handleGoogleSignIn
+                    });
+                }
+
+                function signInWithGoogle() {
+                    google.accounts.id.prompt();
+                }
+
+                function handleGoogleSignIn(response) {
+                    const credential = response.credential;
+                    const decodedToken = parseJwt(credential);
+                    
+                    const userData = {
+                        fullname: decodedToken.name,
+                        email: decodedToken.email,
+                        picture: decodedToken.picture,
+                        provider: 'google'
+                    };
+
+                    // Foydalanuvchini saqlash
+                    saveUser(userData);
+                }
+
+                // Facebook Sign In
+                function initializeFacebookSignIn() {
+                    FB.init({
+                        appId: fbAppId,
+                        cookie: true,
+                        xfbml: true,
+                        version: 'v18.0'
+                    });
+                }
+
+                function signInWithFacebook() {
+                    FB.login(function(response) {
+                        if (response.status === 'connected') {
+                            FB.api('/me', {fields: 'name, email, picture'}, function(response) {
+                                const userData = {
+                                    fullname: response.name,
+                                    email: response.email,
+                                    picture: response.picture?.data?.url,
+                                    provider: 'facebook'
+                                };
+
+                                // Foydalanuvchini saqlash
+                                saveUser(userData);
+                            });
+                        }
+                    }, {scope: 'public_profile,email'});
+                }
+
+                // JWT token ni decode qilish uchun funksiya
+                function parseJwt(token) {
+                    const base64Url = token.split('.')[1];
+                    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                    const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+                        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+                    }).join(''));
+
+                    return JSON.parse(jsonPayload);
+                }
+
+                // Foydalanuvchini saqlash uchun umumiy funksiya
+                function saveUser(userData) {
+                    let users = JSON.parse(localStorage.getItem('users')) || [];
+                    const existingUser = users.find(u => u.email === userData.email);
+                    
+                    if (existingUser) {
+                        // Eski ma'lumotlarni yangilash
+                        Object.assign(existingUser, userData);
+                        localStorage.setItem('users', JSON.stringify(users));
+                    } else {
+                        // Yangi foydalanuvchi qo'shish
+                        users.push(userData);
+                        localStorage.setItem('users', JSON.stringify(users));
+                    }
+
+                    localStorage.setItem('currentUser', JSON.stringify(userData));
+                    window.location.href = 'index.html';
+                }
+
+                // Initialize social sign-in
+                window.addEventListener('load', function() {
+                    initializeGoogleSignIn();
+                    initializeFacebookSignIn();
+                });
+
+                // Form submission
+                document.getElementById('signupForm').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const fullname = document.getElementById('fullname').value;
+                    const email = document.getElementById('email').value;
+                    const password = document.getElementById('password').value;
+                    const confirmPassword = document.getElementById('confirmPassword').value;
+
+                    if (password !== confirmPassword) {
+                        alert('Parollar bir xil emas!');
+                        return;
+                    }
+
+                    const userData = {
+                        fullname: fullname,
+                        email: email,
+                        password: password,
+                        provider: 'email'
+                    };
+
+                    let users = JSON.parse(localStorage.getItem('users')) || [];
+                    
+                    if (users.some(user => user.email === email)) {
+                        alert('Bu email allaqachon ro\'yxatdan o\'tgan!');
+                        return;
+                    }
+
+                    saveUser(userData);
+                });
+            </script>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fullname = document.getElementById('fullname').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Parollarni tekshirish
+            if (password !== confirmPassword) {
+                alert('Parollar bir xil emas!');
+                return;
+            }
+
+            // Foydalanuvchi ma'lumotlarini Local Storage'ga saqlash
+            const userData = {
+                fullname: fullname,
+                email: email,
+                password: password
+            };
+
+            // Local Storage'da mavjud foydalanuvchilarni tekshirish
+            let users = JSON.parse(localStorage.getItem('users')) || [];
+            
+            // Email band emasligini tekshirish
+            if (users.some(user => user.email === email)) {
+                alert('Bu email allaqachon ro\'yxatdan o\'tgan!');
+                return;
+            }
+
+            // Yangi foydalanuvchini qo'shish
+            users.push(userData);
+            localStorage.setItem('users', JSON.stringify(users));
+
+            // Joriy foydalanuvchini saqlab qo'yish
+            localStorage.setItem('currentUser', JSON.stringify(userData));
+
+            // Asosiy sahifaga yo'naltirish
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

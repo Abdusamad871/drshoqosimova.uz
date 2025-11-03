@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uz" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <meta name="description" content="Bog'lanish - Dr. Shoqosimova Klinikasi" />
+    <meta name="author" content="Dr. Shoqosimova Klinikasi" />
+    <title>Bog'lanish - Dr. Shoqosimova Klinikasi</title>
+    <meta name="google-site-verification" content="P2KFZX8LHTRSzQm0WdNt9r5pbb2_XI_kCmefYJr7u3A" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <header class="site-header" role="banner">
+        <div class="container flex align-center justify-between">
+            <a href="index.html" class="logo" aria-label="Dr. Shoqosimova Klinikasi">
+                Dr. Shoqosimova Klinikasi
+            </a>
+            <nav role="navigation" aria-label="Sayt navigatsiyasi" id="main-nav" class="nav-menu">
+                <ul class="nav-list flex">
+                    <li><a href="index.html" class="nav-link">Bosh sahifa</a></li>
+                    <li><a href="services.html" class="nav-link">Xizmatlar</a></li>
+                    <li><a href="doctors.html" class="nav-link">Shifokorlar</a></li>
+                    <li><a href="about.html" class="nav-link">Biz haqimizda</a></li>
+                    <li><a href="contact.html" class="nav-link active" aria-current="page">Bog'lanish</a></li>
+                </ul>
+            </nav>
+            <button id="nav-toggle" class="nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Menyuni ochish">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="contact-section container" aria-label="Bog'lanish formasi va xarita">
+            <h2 class="section-title" tabindex="0">Biz bilan bog'laning</h2>
+            <div class="contact-grid">
+                <form id="contactForm" class="contact-form" novalidate aria-describedby="formNote">
+                    <div id="formNote" class="sr-only">Bog'lanish formasi. Iltimos, maydonlarni to'ldiring.</div>
+                    <div class="form-group">
+                        <label for="name">Ismingiz <span aria-hidden="true" class="required">*</span></label>
+                        <input type="text" id="name" name="name" required aria-required="true" aria-describedby="nameError" />
+                        <span id="nameError" class="form-error" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Elektron pochta <span aria-hidden="true" class="required">*</span></label>
+                        <input type="email" id="email" name="email" required aria-required="true" aria-describedby="emailError" />
+                        <span id="emailError" class="form-error" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Mavzu</label>
+                        <input type="text" id="subject" name="subject" aria-describedby="subjectError" />
+                        <span id="subjectError" class="form-error" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Xabar <span aria-hidden="true" class="required">*</span></label>
+                        <textarea id="message" name="message" rows="5" required aria-required="true" aria-describedby="messageError"></textarea>
+                        <span id="messageError" class="form-error" aria-live="polite"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Yuborish</button>
+                    <div id="formSuccess" class="form-success" aria-live="polite" role="alert"></div>
+                </form>
+
+                <script>
+                    (function(){
+                        const form = document.getElementById('contactForm');
+                        const BOT_USERNAME = 'shifoxona'; // change if your bot username differs
+
+                        function toBase64Url(str) {
+                            // Properly encode UTF-8 then convert to base64 URL-safe
+                            const utf8 = new TextEncoder().encode(str);
+                            let binary = '';
+                            const len = utf8.byteLength;
+                            for (let i = 0; i < len; i++) {
+                                binary += String.fromCharCode(utf8[i]);
+                            }
+                            const b64 = btoa(binary);
+                            return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+                        }
+
+                        form.addEventListener('submit', function(e){
+                            e.preventDefault();
+                            const name = (document.getElementById('name').value || '').trim();
+                            const email = (document.getElementById('email').value || '').trim();
+                            const subject = (document.getElementById('subject').value || '').trim();
+                            const message = (document.getElementById('message').value || '').trim();
+
+                            if (!name || !email || !message) {
+                                const err = document.getElementById('formSuccess');
+                                err.textContent = 'Iltimos, required maydonlarni to\'ldiring (Ism, Email, Xabar).';
+                                return;
+                            }
+
+                            const payloadObj = { name, email, subject, message, from: window.location.href };
+                            const payloadJson = JSON.stringify(payloadObj);
+                            const token = toBase64Url(payloadJson);
+
+                            const tgUrl = `https://t.me/${BOT_USERNAME}?start=${token}`;
+
+                            // Open Telegram deep link in new tab/window
+                            window.open(tgUrl, '_blank');
+
+                            // Give user feedback
+                            const success = document.getElementById('formSuccess');
+                            success.textContent = 'Telegram ochildi — davom eting va botni tanlang (Start tugmasini bosing).';
+                        });
+                    })();
+                </script>
+
+                <div class="map-container" aria-label="Klinika joylashuvi xaritasi">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2995.898379362414!2d69.23488741526946!3d41.31115197927225!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8b0c8eec7a9f%3A0x8ea3d9cabe7f4e4a!2sToshkent%2C%20O%27zbekiston!5e0!3m2!1suz!2s!4v1687100000000!5m2!1suz!2s" 
+                        width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Klinika xaritasi"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="container flex justify-center social-links" aria-label="Ijtimoiy tarmoqlar">
+            <a href="https://t.me/shifoxona" target="_blank" rel="noopener" aria-label="Telegram">
+                <img src="assets/icons/telegram.svg" alt="Telegram ikonasi" />
+            </a>
+            <a href="https://twitter.com/shoqosimova" target="_blank" rel="noopener" aria-label="Twitter">
+                <img src="assets/icons/twitter.svg" alt="Twitter ikonasi" />
+            </a>
+            <a href="https://www.instagram.com/shoqosimova" target="_blank" rel="noopener" aria-label="Instagram">
+                <img src="assets/icons/instagram.svg" alt="Instagram ikonasi" />
+            </a>
+        </div>
+        <div class="container text-center small-text">
+            &copy; 2024 Dr. Shoqosimova Klinikasi. Barcha huquqlar himoyalangan.
+        </div>
+    </footer>
+
+    <script src="js/main.js" defer></script>
+</body>
+</html>

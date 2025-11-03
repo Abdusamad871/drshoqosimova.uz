@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shifoxona - Zamonaviy tibbiyot markazi</title>
+    <meta name="description" content="Professional tibbiy xizmatlar, malakali shifokorlar va zamonaviy uskunalar bilan jihozlangan shifoxona">
+    <meta name="theme-color" content="#2D5A87">
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Authentication Check -->
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+
+      <style>
+          .header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .header-top {
+            background: var(--primary-color);
+            padding: 10px 0;
+        }
+
+        .header-top .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-info span {
+            color: var(--white);
+            margin-right: 20px;
+            font-size: 0.9rem;
+        }
+
+        .social-links a {
+            color: var(--white);
+            margin-left: 15px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .navbar {
+            padding: 15px 0;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info {
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .logout-btn {
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .logout-btn:hover {
+            background: var(--secondary-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-top .container {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .navbar .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-links {
+                margin: 20px 0;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .user-menu {
+                flex-direction: column;
+            }
+        }
+    </style>
+    </head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="contact-info">
+                    <span><i class="fas fa-phone"></i> +998 95 950 88 78ha  </span>
+                    <span><i class="fas fa-envelope"></i> info@shifoxona.uz</span>
+                </div>
+                    <div class="social-links">
+                        <a href="https://t.me/DrShoqosimova_bot"><i class="fab fa-telegram"></i></a>
+                        <a href="https://t.me/shoqosimovaZumrad"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+            </div>
+        </div>
+            <nav id="main-nav" class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1>Shifoxona</h1>
+                </div>
+                    <button id="nav-toggle" class="nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Menyuni ochish">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Bosh sahifa</a></li>
+                    <li><a href="xizmatlar.html">Xizmatlar</a></li>
+                    <li><a href="doctors.html">Shifokorlar</a></li>
+                    <li><a href="about.html">Biz haqimizda</a></li>
+                    <li><a href="contact.html">Bog'lanish</a></li>
+                </ul>
+                <div class="user-menu">
+                    <div class="user-info">
+                        <i class="fas fa-user"></i>
+                        <span id="userFullname"></span>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Chiqish
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="animate-fade-in">Sog'lom hayot sari</h1>
+            <p class="animate-fade-in">Zamonaviy tibbiyot va professional xizmatlar</p>
+            <div class="hero-buttons animate-fade-in">
+                <a href="#services" class="btn btn-primary">
+                    <i class="fas fa-stethoscope"></i> Xizmatlarimiz
+                </a>
+                <a href="#appointment" class="btn btn-secondary">
+                    <i class="fas fa-calendar-check"></i> Qabulga yozilish
+                </a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item animate-fade-in">
+                <i class="fas fa-user-md"></i>
+                <h3>50+</h3>
+                <p>Malakali shifokorlar</p>
+            </div>
+            <div class="stat-item animate-fade-in">
+                <i class="fas fa-smile"></i>
+                <h3>1000+</h3>
+                <p>Mamnun bemorlar</p>
+            </div>
+            <div class="stat-item animate-fade-in">
+                <i class="fas fa-hospital"></i>
+                <h3>10+</h3>
+                <p>Bo'limlar</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Bizning xizmatlar</span>
+                <h2 class="section-title">Sifatli tibbiy xizmatlar</h2>
+                <p class="section-description">Professional shifokorlar va zamonaviy uskunalar yordamida</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Kardiologiya</h3>
+                    <p>Yurak va qon tomir kasalliklarini zamonaviy usullar bilan davolash</p>
+                    <a href="#" class="service-link">Batafsil <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Nevrologiya</h3>
+                    <p>Asab tizimi kasalliklarini professional davolash</p>
+                    <a href="#" class="service-link">Batafsil <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <h3>Stomatologiya</h3>
+                    <p>Zamonaviy stomatologik xizmatlar va implantatsiya</p>
+                    <a href="#" class="service-link">Batafsil <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Oftalmologiya</h3>
+                    <p>Ko'z kasalliklarini diagnostika va davolash</p>
+                    <a href="#" class="service-link">Batafsil <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-us">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Nega aynan biz?</span>
+                <h2 class="section-title">Bizning afzalliklarimiz</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Professional shifokorlar</h3>
+                    <p>Yuqori malakali va tajribali mutaxassislar</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>24/7 xizmat</h3>
+                    <p>Doimiy ravishda sifatli tibbiy yordam</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <h3>Zamonaviy uskunalar</h3>
+                    <p>Eng so'nggi tibbiy texnologiyalar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section id="appointment" class="appointment">
+        <div class="container">
+            <div class="appointment-content">
+                <div class="appointment-text">
+                    <span class="section-subtitle">Qabulga yozilish</span>
+                    <h2 class="section-title">Online qabulga yoziling</h2>
+                    <p>Shifokor qabuliga onlayn yozilish uchun forma to'ldiring</p>
+                </div>
+                <div class="appointment-form">
+                    <form id="appointmentForm">
+                        <div class="form-group">
+                            <input id="apt-name" name="name" type="text" placeholder="Ismingiz" required>
+                        </div>
+                        <div class="form-group">
+                            <input id="apt-phone" name="phone" type="tel" placeholder="Telefon raqamingiz" required>
+                        </div>
+                        <div class="form-group">
+                            <select id="apt-dept" name="dept" required>
+                                <option value="">Bo'limni tanlang</option>
+                                <option value="Kardiologiya">Kardiologiya</option>
+                                <option value="Nevrologiya">Nevrologiya</option>
+                                <option value="Stomatologiya">Stomatologiya</option>
+                                <option value="Oftalmologiya">Oftalmologiya</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input id="apt-date" name="date" type="date" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-calendar-check"></i> Qabulga yozilish
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Shifoxona</h3>
+                    <p>Professional tibbiy xizmatlar va malakali shifokorlar jamoasi</p>
+                    <div class="footer-social">
+                        <a href="https://t.me/DrShoqosimova_bot"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-contact">
+                    <h3>Bog'lanish</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Toshkent sh., Chilonzor t., 1-uy</p>
+                    <p><i class="fas fa-phone"></i> +998 90 123 45 67</p>
+                    <p><i class="fas fa-envelope"></i> info@shifoxona.uz</p>
+                </div>
+                <div class="footer-hours">
+                    <h3>Ish vaqti</h3>
+                    <p>Dushanba - Juma: 8:00 - 18:00</p>
+                    <p>Shanba: 9:00 - 15:00</p>
+                    <p>Yakshanba: Dam olish</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Shifoxona. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+<style>
+  .container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 1rem;
+  }
+  .nav-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #0056b3;
+    letter-spacing: 1px;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.8rem;
+  }
+  nav ul li a {
+    font-weight: 600;
+    color: #0056b3;
+    transition: color 0.3s ease;
+    padding: 0.5rem 0;
+  }
+  nav ul li a:hover,
+  nav ul li a:focus {
+    color: #003d80;
+    outline: none;
+  }
+
+  /* Responsive nav toggle */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .hamburger div {
+    width: 25px;
+    height: 3px;
+    background: #0056b3;
+    border-radius: 2px;
+  }
+  @media (max-width: 768px) {
+    nav ul {
+      position: absolute;
+      top: 60px;
+      left: 0;
+      right: 0;
+      background: white;
+      flex-direction: column;
+      display: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 1rem 0;
+    }
+    nav ul.active {
+      display: flex;
+    }
+    nav ul li {
+      margin: 0 1rem;
+    }
+    .hamburger {
+      display: flex;
+    }
+  }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    background: url('https://images.unsplash.com/photo-1588776814546-4bfb4f9b0e08?auto=format&fit=crop&w=1350&q=80') no-repeat center/cover;
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 86, 179, 0.6);
+    z-index: 0;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+  }
+  .hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  }
+  .hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    text-shadow: 0 1px 5px rgba(0,0,0,0.4);
+  }
+  .btn-primary {
+    background: #007bff;
+    color: white;
+    font-weight: 600;
+    padding: 0.9rem 2.2rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    box-shadow: 0 5px 15px rgba(0,123,255,0.4);
+    transition: background-color 0.3s ease;
+  }
+  .btn-primary:hover,
+  .btn-primary:focus {
+    background: #0056b3;
+    outline: none;
+  }
+
+  /* Sections style */
+  
+
+</style>
+</head>
+<>
+
+<header>
+  <div class="container nav-wrapper">
+    <div class="logo" tabindex="0">HealthCare Clinic</div>
+    <nav>
+      <ul id="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#doctors">Doctors</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger" aria-label="Toggle menu" role="button" tabindex="0">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="hero" role="banner" aria-label="Hero section with appointment booking">
+  <div class="hero-content">
+    <h1>Compassionate Care, Advanced Medicine</h1>
+    <p>Your health is our priority. Book your appointment today.</p>
+    <button class="btn-primary" onclick="location.href='#contact'">Book Appointment</button>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+    
+
+<script src="js/main.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Foydalanuvchi ma'lumotlarini yuklash
+        window.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                document.getElementById('userFullname').textContent = currentUser.fullname;
+            }
+        });
+
+        // Chiqish funksiyasi
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

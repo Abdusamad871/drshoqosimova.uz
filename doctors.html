@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uz" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <meta name="description" content="Shifokorlar - Dr. Shoqosimova Klinikasi" />
+    <meta name="author" content="Dr. Shoqosimova Klinikasi" />
+    <title>Shifokorlar - Dr. Shoqosimova Klinikasi</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <header class="site-header" role="banner">
+        <div class="container flex align-center justify-between">
+            <a href="index.html" class="logo" aria-label="Dr. Shoqosimova Klinikasi">
+                Dr. Shoqosimova Klinikasi
+            </a>
+            <nav role="navigation" aria-label="Sayt navigatsiyasi" id="main-nav" class="nav-menu">
+                <ul class="nav-list flex">
+                    <li><a href="index.html" class="nav-link">Bosh sahifa</a></li>
+                    <li><a href="services.html" class="nav-link">Xizmatlar</a></li>
+                    <li><a href="doctors.html" class="nav-link active" aria-current="page">Shifokorlar</a></li>
+                    <li><a href="about.html" class="nav-link">Biz haqimizda</a></li>
+                    <li><a href="contact.html" class="nav-link">Bog'lanish</a></li>
+                </ul>
+            </nav>
+            <button id="nav-toggle" class="nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Menyuni ochish">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="doctors-section container" aria-label="Shifokorlar ro'yxati">
+            <h2 class="section-title" tabindex="0">Bizning Shifokorlarimiz</h2>
+            <div class="doctors-grid">
+                <article class="doctor-card" tabindex="0" aria-label="Dr. Shoqosimova">
+                    <div class="card-inner">
+                        <div class="card-front" aria-hidden="false">
+                            <img src="assets/images/doctors/dr-shoqosimova.jpg" alt="Dr. Shoqosimova portreti" class="doctor-photo" />
+                            <h3 class="doctor-name">Dr. Shoqosimova</h3>
+                            <p class="doctor-specialization">Terapevt, Ichki kasalliklar mutaxassisi</p>
+                        </div>
+                        <div class="card-back" aria-hidden="true">
+                            <h3>Dr. Shoqosimova</h3>
+                            <p><strong>Malaka:</strong> Tibbiyot fanlari doktori, 15 yillik tajriba</p>
+                            <p><strong>Kontakt:</strong> shoqu@example.uz</p>
+                            <p><strong>Jadval:</strong> Dushanba - Juma, 09:00 - 17:00</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="doctor-card" tabindex="0" aria-label="Dr. Alimov">
+                    <div class="card-inner">
+                        <div class="card-front" aria-hidden="false">
+                            <img src="assets/images/doctors/dr-alimov.jpg" alt="Dr. Alimov portreti" class="doctor-photo" />
+                            <h3 class="doctor-name">Dr. Alimov</h3>
+                            <p class="doctor-specialization">Stomatolog</p>
+                        </div>
+                        <div class="card-back" aria-hidden="true">
+                            <h3>Dr. Alimov</h3>
+                            <p><strong>Malaka:</strong> Stomatologiya bo'yicha mutaxassis, 10 yillik tajriba</p>
+                            <p><strong>Kontakt:</strong> alimov@example.uz</p>
+                            <p><strong>Jadval:</strong> Seshanba - Shanba, 10:00 - 18:00</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="doctor-card" tabindex="0" aria-label="Dr. Nurmatov">
+                    <div class="card-inner">
+                        <div class="card-front" aria-hidden="false">
+                            <img src="assets/images/doctors/dr-nurmatov.jpg" alt="Dr. Nurmatov portreti" class="doctor-photo" />
+                            <h3 class="doctor-name">Dr. Nurmatov</h3>
+                            <p class="doctor-specialization">Ortoped</p>
+                        </div>
+                        <div class="card-back" aria-hidden="true">
+                            <h3>Dr. Nurmatov</h3>
+                            <p><strong>Malaka:</strong> Ortopediya bo'yicha mutaxassis, 12 yillik tajriba</p>
+                            <p><strong>Kontakt:</strong> nurmatov@example.uz</p>
+                            <p><strong>Jadval:</strong> Dushanba - Juma, 08:00 - 16:00</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <p class="instructions" tabindex="0">Shifokor kartalarini hover qiling yoki <kbd>Enter</kbd> tugmasi bilan orqaga o‘ting.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="container flex justify-center social-links" aria-label="Ijtimoiy tarmoqlar">
+            <a href="https://www.facebook.com/shoqosimova" target="_blank" rel="noopener" aria-label="Facebook">
+                <img src="assets/icons/facebook.svg" alt="Facebook ikonasi" />
+            </a>
+            <a href="https://twitter.com/shoqosimova" target="_blank" rel="noopener" aria-label="Twitter">
+                <img src="assets/icons/twitter.svg" alt="Twitter ikonasi" />
+            </a>
+            <a href="https://www.instagram.com/shoqosimova" target="_blank" rel="noopener" aria-label="Instagram">
+                <img src="assets/icons/instagram.svg" alt="Instagram ikonasi" />
+            </a>
+        </div>
+        <div class="container text-center small-text">
+            &copy; 2024 Dr. Shoqosimova Klinikasi. Barcha huquqlar himoyalangan.
+        </div>
+    </footer>
+
+    <script src="js/main.js" defer></script>
+</body>
+</html>
